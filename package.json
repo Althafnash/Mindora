@@ -1,0 +1,24 @@
+{
+  "name": "skill-issue-",
+  "version": "1.0.0",
+  "description": "Hackthon",
+  "homepage": "https://github.com/Mohammed-Althaf/Skill-issue-#readme",
+  "bugs": {
+    "url": "https://github.com/Mohammed-Althaf/Skill-issue-/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mohammed-Althaf/Skill-issue-.git"
+  },
+  "license": "MIT",
+  "author": "",
+  "type": "commonjs",
+  "main": "Backend/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
