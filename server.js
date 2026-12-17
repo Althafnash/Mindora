@@ -5,7 +5,7 @@ const path = require("path");
 const app = express();
 
 app.use(express.json());
-const RunCoach = require("./Coach");
+const RunCoach = require("./Backend/Coach");
 // Connect frontend folder
 app.use(express.static(path.join(__dirname, "../Forntend")));
 
