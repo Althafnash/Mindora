@@ -1,0 +1,89 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #183b70;
+    text-transform: uppercase;
+}
+
+.Draft,
+.result {
+    background: white;
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 22px;
+    background: #183b70;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #28569a;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.feedback {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: #183b70;
+    font-weight: bold;
+}
+
+p {
+    text-align: justify;
+    color: black;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+}
+
+.result h2 {
+    color: #183b70;
+    text-transform: capitalize;
+}
+
+.result p {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+
+.result {
+    display: block !important;
+    width: auto !important;
+    min-height: 200px;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: white;
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 12px;
+}
