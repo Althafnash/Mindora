@@ -1,4 +1,4 @@
-const Draft = "School is a big part of teenagers' lives. Many people have opinions about school start times. Some schools start early and some start late. This essay will talk about start times.Teenagers are often tired in the morning. A study found that teens need a lot of sleep. Many teens do not get enough sleep. Also, some students ride the bus for a long time.Some people say later start times are bad because of sports and jobs. Sports practices might end late. Also parents have to go to work. These are things to think about. In conclusion, start times are important. Schools should think about them. There are good points on both sides."
+// "School is a big part of teenagers' lives. Many people have opinions about school start times. Some schools start early and some start late. This essay will talk about start times.Teenagers are often tired in the morning. A study found that teens need a lot of sleep. Many teens do not get enough sleep. Also, some students ride the bus for a long time.Some people say later start times are bad because of sports and jobs. Sports practices might end late. Also parents have to go to work. These are things to think about. In conclusion, start times are important. Schools should think about them. There are good points on both sides."
 
 // API credentials are read from environment variables to keep them out of source code.
 const MODEL = "openai/gpt-oss-20b";
@@ -48,16 +48,14 @@ RULES
 - Every criterion must cite one verbatim quote (max 25 words) copied exactly from the draft.
 - Score strictly using the level descriptors in the rubric.
 - Name one real strength per criterion.
-
 HINT LEVEL 1 = a guiding question only.
 HINT LEVEL 2 = question plus where in the draft to look.
 HINT LEVEL 3 = also a structural example on an UNRELATED topic.
-
 Return ONLY JSON: {"criteria":[{"id":"","score":1,"verdict":"","strength":"","quote":"","question":"","nextStep":""}],"priorities":["","",""]}
 Keep every field under 220 characters.
 `;
 
-async function RunCoach({ draft = Draft, hintLevel = 1, assignment = "" } = {}) {
+async function RunCoach({ draft = "", hintLevel = 1, assignment = "" } = {}) {
     const apiKey = process.env.GROQAPI;
     if (!apiKey) throw new Error("Set the GROQAPI environment variable.");
 
@@ -86,6 +84,8 @@ async function RunCoach({ draft = Draft, hintLevel = 1, assignment = "" } = {}) 
     })
     // Convert HTTP response into JSON
     const data = await response.json();
+    console.log("Groq API Status:", response.status);
+    console.log("Groq API Response:", data);
 
     // Check for API errors
     if (!response.ok) {
@@ -94,6 +94,10 @@ async function RunCoach({ draft = Draft, hintLevel = 1, assignment = "" } = {}) 
 
     // Extract AI response
     const result = JSON.parse(data.choices[0].message.content);
+
+    if (!result.criteria || result.criteria.length !== 4) {
+        throw new Error("AI returned an invalid number of criteria.");
+    }
 
     return result;
 };

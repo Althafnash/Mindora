@@ -2,12 +2,10 @@
 
 const express = require("express");
 const path = require("path");
-
 const app = express();
 
 app.use(express.json());
 const RunCoach = require("./Coach");
-
 // Connect frontend folder
 app.use(express.static(path.join(__dirname, "../Forntend")));
 

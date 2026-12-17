@@ -3,8 +3,9 @@
 Backend/.env
 **/.env
 
-# Dependencies
-node_modules/
-
 # Debug logs
 npm-debug.log*
+node_modules
+**/node_modules
+.env
+**/.env
