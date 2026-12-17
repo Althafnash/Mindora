@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign up — Mindora</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="index.html">Skill <span>Issue</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Log in</a>
+        <a class="nav-cta" href="signup.html" aria-current="page">Sign up</a>
+      </nav>
+    </header>
+
+    <main class="auth">
+      <form class="panel auth-card" id="signup-form">
+        <p class="eyebrow">Start studying</p>
+        <h1>Create an account</h1>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+        />
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          required
+        />
+        <button class="btn btn-primary" type="submit">Sign up</button>
+        <p class="form-note" id="form-note" aria-live="polite"></p>
+        <p class="switch">
+          Already have an account? <a href="login.html">Log in</a>
+        </p>
+      </form>
+    </main>
+
+    <footer>
+      Mindora · a student project for Ryze Hacks 2026 · AI in Education
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>
