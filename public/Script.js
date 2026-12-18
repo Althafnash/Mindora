@@ -54,7 +54,7 @@ Button.addEventListener("click",() => {
 
 async function RunCoach(Draft) {
     try {
-        const response = await fetch("/api/coach", {
+        const response = await fetch("/api/Coach", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
