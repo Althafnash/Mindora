@@ -1,14 +1,13 @@
 
-require('dotenv').config();
-
-const express = require("express");
-const app = express();
-
-app.use(express.json());
-
 const RunCoach = require("../Backend/Coach");
 
-app.post("/api/coach", async (req, res) => {
+module.exports = async (req, res) => {
+    if (req.method !== "POST") {
+        return res.status(405).json({
+            error: "Method not allowed"
+        });
+    }
+
     try {
         const { draft, hintLevel, assignment } = req.body;
 
@@ -18,13 +17,13 @@ app.post("/api/coach", async (req, res) => {
             assignment
         });
 
-        res.json(result);
+        return res.status(200).json(result);
 
     } catch (error) {
-        res.status(500).json({
+        console.error("Coach API Error:", error);
+
+        return res.status(500).json({
             error: error.message
         });
     }
-});
-
-module.exports = app;
+};
